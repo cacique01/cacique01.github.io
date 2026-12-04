@@ -563,14 +563,111 @@ section.bloco {
 }
 
 /* trabalhos: janelas de navegador */
-.trabalhos {
+/* Carrossel: esteira contínua da direita para a esquerda (estilo Squarespace).
+   Sem JavaScript, ou com "reduzir movimento" ativo no aparelho, vira uma fileira
+   que o visitante rola com o dedo/mouse. */
+.carrossel {
+    --larg-card: 440px;
+    --espaco-card: 20px;
     margin-top: 44px;
+    padding: 10px 0 6px;
+    overflow-x: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)
+}
+
+.carrossel.ativo {
+    overflow: hidden
+}
+
+.trabalhos {
+    display: flex;
+    align-items: stretch;
+    width: max-content
+}
+
+.carrossel:not(.ativo) .trabalhos {
+    padding-inline: max(22px, calc((100% - 1160px) / 2))
+}
+
+.carrossel.ativo .trabalhos {
+    will-change: transform
+}
+
+.carrossel-controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px
+}
+
+.carrossel-controles[hidden] {
+    display: none
+}
+
+.carrossel-seta {
+    width: 40px;
+    height: 40px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px
+    place-items: center;
+    border: 1px solid var(--borda-forte);
+    border-radius: 50%;
+    background: rgba(0, 217, 255, .06);
+    color: var(--ciano);
+    font: 700 18px var(--fonte);
+    cursor: pointer;
+    transition: background .25s, transform .25s
+}
+
+.carrossel-seta:hover {
+    background: rgba(0, 217, 255, .16);
+    transform: scale(1.06)
+}
+
+.carrossel-pausa {
+    padding: 8px 16px;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--suave);
+    font: 700 12px var(--fonte);
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: border-color .25s, color .25s
+}
+
+.carrossel-pausa:hover {
+    border-color: var(--borda-forte);
+    color: var(--ciano)
+}
+
+.carrossel-pausa[hidden] {
+    display: none
+}
+
+@media (max-width: 600px) {
+    .carrossel {
+        --larg-card: min(82vw, 340px);
+        --espaco-card: 14px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrossel.ativo {
+        overflow-x: auto
+    }
+
+    .carrossel .janela[data-copia],
+    .carrossel-controles {
+        display: none
+    }
 }
 
 .janela {
+    flex: 0 0 var(--larg-card);
+    width: var(--larg-card);
+    margin-right: var(--espaco-card);
     border: 1px solid var(--borda);
     border-radius: 14px;
     background: var(--bg);
@@ -917,7 +1014,6 @@ footer a:hover {
     }
 
     .servicos,
-    .trabalhos,
     .diferenciais {
         grid-template-columns: 1fr
     }
@@ -1148,6 +1244,10 @@ footer a:hover {
     height: 100%;
     object-fit: cover;
     object-position: center
+}
+
+.case-img img[src="img/foto.webp"] {
+    transform: scale(1.2);
 }
 
 .janela .corpo p {

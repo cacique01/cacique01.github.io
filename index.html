@@ -180,7 +180,34 @@
         <span class="rotulo">PORTFÓLIO</span>
         <h2 class="titulo">Projetos que transformam ideias em soluções</h2>
         <p class="sub">Conheça algumas aplicações, sistemas e experiências digitais desenvolvidas pela Davitech TI.</p>
+      </div>
+
+      <!-- Carrossel: fica fora do .wrap para ocupar a largura toda da tela.
+           O JavaScript (no fim da página) duplica os cards para o loop ficar contínuo. -->
+      <div class="carrossel" role="region" aria-label="Projetos desenvolvidos">
         <div class="trabalhos">
+          <article class="janela">
+            <div class="barra"><i></i><i></i><i></i><span>foto.davitech.com.br</span></div>
+            <div class="corpo">
+              <span class="case-categoria">Landing page · Vendas</span>
+              <h3>Fotos</h3>
+              <figure class="case-img">
+                <img src="img/foto.webp"
+                  sizes="(max-width: 6000px) 820vw, 4400px"
+                  alt="Fotos: página de vendas vista em computador, notebook, tablet e celular" width="1200"
+                  height="7500" decoding="async">
+              </figure>
+              <p><b>Objetivo:</b> apresentar o portfólio de fotos e facilitar a venda de imagens.</p>
+              <p><b>Solução:</b> página comercial com informações do produto e contato direto pelo WhatsApp.</p>
+              <ul class="case-tags">
+                <li>Apresentação de produto</li>
+                <li>Contato direto</li>
+                <li>Conversão</li>
+              </ul>
+              <a class="abrir" href="https://foto.davitech.com.br" target="_blank" rel="noopener">Ver
+                projeto ↗</a>
+            </div>
+          </article>
           <article class="janela">
             <div class="barra"><i></i><i></i><i></i><span>estercoturbinado.davitech.com.br</span></div>
             <div class="corpo">
@@ -188,9 +215,9 @@
               <h3>Esterco Turbinado</h3>
               <figure class="case-img">
                 <img src="img/estercoturbinado-800.webp"
-                  sizes="(max-width: 900px) calc(100vw - 90px), (max-width: 1204px) calc(50vw - 78px), 524px"
+                  sizes="(max-width: 600px) 82vw, 440px"
                   alt="Esterco Turbinado: página de vendas vista em computador, notebook, tablet e celular" width="1200"
-                  height="750" loading="lazy" decoding="async">
+                  height="750" decoding="async">
               </figure>
               <p><b>Objetivo:</b> apresentar o produto e facilitar pedidos de adubo orgânico.</p>
               <p><b>Solução:</b> página comercial com informações do produto e contato direto pelo WhatsApp.</p>
@@ -210,9 +237,9 @@
               <h3>Sistema de vendas Gatti</h3>
               <figure class="case-img">
                 <img src="img/vendaadubo-800.webp"
-                  sizes="(max-width: 900px) calc(100vw - 90px), (max-width: 1204px) calc(50vw - 78px), 524px"
+                  sizes="(max-width: 600px) 82vw, 440px"
                   alt="Sistema de vendas Gatti: painel com faturamento, metas e vendas em computador, notebook, tablet e celular"
-                  width="1200" height="750" loading="lazy" decoding="async">
+                  width="1200" height="750" decoding="async">
               </figure>
               <p><b>Objetivo:</b> centralizar informações comerciais e apoiar a rotina de vendas.</p>
               <p><b>Solução:</b> sistema com registro de vendas, histórico, metas, gastos e estoque, com acesso por
@@ -228,15 +255,15 @@
             </div>
           </article>
           <article class="janela">
-            <div class="barra"><i></i><i></i><i></i><span>https://plataformagame.davitech.com.br/</span></div>
+            <div class="barra"><i></i><i></i><i></i><span>plataformagame.davitech.com.br</span></div>
             <div class="corpo">
               <span class="case-categoria">Vendas · Comunidade</span>
-              <h3>Comunidade Gatti</h3>
+              <h3>Plataforma Gameficada</h3>
               <figure class="case-img">
-                <img src="img/fidelizados-800.webp"
-                  sizes="(max-width: 900px) calc(100vw - 90px), (max-width: 1204px) calc(50vw - 78px), 524px"
-                  alt="Comunidade Gatti: clube de clientes com pontos e ranking em computador, notebook, tablet e celular"
-                  width="1200" height="750" loading="lazy" decoding="async">
+                <img src="img/plataforma.webp"
+                  sizes="(max-width: 600px) 82vw, 440px"
+                  alt="Plataforma Gameficada: clube de clientes com pontos e ranking em computador, notebook, tablet e celular"
+                  width="1200" height="750" decoding="async">
               </figure>
               <p><b>Objetivo:</b> Plataforma Gameficada, voltada para engajamento e fidelização de clientes.</p>
               <p><b>Solução:</b> Fazer com que o cliente se sinta parte de uma comunidade, incentivando a interação e o engajamento.</p>
@@ -255,9 +282,9 @@
               <h3>KinoraFit</h3>
               <figure class="case-img">
                 <img src="img/kinorafit-800.webp"
-                  sizes="(max-width: 900px) calc(100vw - 90px), (max-width: 1204px) calc(50vw - 78px), 524px"
+                  sizes="(max-width: 600px) 82vw, 440px"
                   alt="KinoraFit: aplicativo de treinos em computador, notebook, tablet e celular" width="1200"
-                  height="750" loading="lazy" decoding="async">
+                  height="750" decoding="async">
               </figure>
               <p><b>Objetivo:</b> registrar treinos e acompanhar evolução ao longo do tempo.</p>
               <p><b>Solução:</b> aplicativo para registrar exercícios e monitorar cargas de treino.</p>
@@ -270,6 +297,13 @@
             </div>
           </article>
         </div>
+      </div>
+
+      <!-- Controles: o JavaScript os exibe só quando o carrossel está em movimento -->
+      <div class="carrossel-controles" hidden>
+        <button class="carrossel-seta" type="button" data-dir="anterior" aria-label="Projeto anterior">←</button>
+        <button class="carrossel-pausa" type="button" aria-pressed="false">Pausar animação</button>
+        <button class="carrossel-seta" type="button" data-dir="proximo" aria-label="Próximo projeto">→</button>
       </div>
     </section>
 
@@ -407,6 +441,123 @@
       document.querySelectorAll("[data-wa]").forEach(function (a) {
         a.href = "https://wa.me/5565981044637?text=" + encodeURIComponent(msg);
       });
+    })();
+
+    // Carrossel de projetos: corre da direita para a esquerda em loop contínuo.
+    // Duplica os cards o suficiente para nunca aparecer espaço vazio. O movimento é feito
+    // aqui (e não em CSS) para as setas poderem avançar/voltar um card com um impulso rápido.
+    (function () {
+      var carrossel = document.querySelector('.carrossel');
+      if (!carrossel) return;
+      var trilho = carrossel.querySelector('.trabalhos');
+      var botao = document.querySelector('.carrossel-pausa');
+      var setas = document.querySelectorAll('.carrossel-seta');
+      var controles = document.querySelector('.carrossel-controles');
+      var originais = Array.prototype.slice.call(trilho.children);
+      var PX_POR_SEGUNDO = 45;   // velocidade normal: menor = mais devagar
+      var DURACAO_SALTO = 650;   // ms que o impulso das setas leva
+      var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      var pos = 0;        // distância já percorrida (px)
+      var largura = 0;    // largura de um conjunto completo de cards
+      var passo = 0;      // largura de um card + espaço
+      var salto = null;   // impulso em andamento: {de, para, t0}
+      var pausado = false;
+      var ativo = false;
+      var ultimo = 0;
+      var quadro = null;
+
+      function desenhar() {
+        var x = ((pos % largura) + largura) % largura;
+        trilho.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+      }
+
+      function rodar(agora) {
+        quadro = requestAnimationFrame(rodar);
+        var dt = Math.min(agora - ultimo, 50);
+        ultimo = agora;
+        if (salto) {
+          var k = Math.min((agora - salto.t0) / DURACAO_SALTO, 1);
+          var suave = 1 - Math.pow(1 - k, 3); // começa rápido e desacelera
+          pos = salto.de + (salto.para - salto.de) * suave;
+          if (k === 1) salto = null;
+        } else if (!pausado && !carrossel.matches(':hover') && !carrossel.matches(':focus-within')) {
+          pos += PX_POR_SEGUNDO * dt / 1000;
+        }
+        desenhar();
+      }
+
+      function mover(direcao) {
+        var base = salto ? salto.para : pos;
+        var i = direcao > 0 ? Math.floor(base / passo + 1e-6) + 1 : Math.ceil(base / passo - 1e-6) - 1;
+        salto = { de: pos, para: i * passo, t0: performance.now() };
+      }
+
+      function parar() {
+        ativo = false;
+        cancelAnimationFrame(quadro);
+        trilho.querySelectorAll('[data-copia]').forEach(function (c) { c.remove(); });
+        trilho.style.transform = '';
+        carrossel.classList.remove('ativo');
+        if (controles) controles.hidden = true;
+      }
+
+      function montar() {
+        parar();
+        if (reduzir.matches) return;
+
+        var primeiro = originais[0];
+        var fim = originais[originais.length - 1];
+        var margem = parseFloat(getComputedStyle(fim).marginRight);
+        largura = fim.offsetLeft + fim.offsetWidth + margem - primeiro.offsetLeft;
+        passo = originais[1].offsetLeft - primeiro.offsetLeft;
+        if (!largura) return;
+
+        var vezes = Math.ceil(carrossel.clientWidth / largura) + 1;
+        for (var i = 0; i < vezes; i++) {
+          originais.forEach(function (card) {
+            var copia = card.cloneNode(true);
+            copia.setAttribute('aria-hidden', 'true');
+            copia.setAttribute('data-copia', '');
+            copia.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = -1; });
+            trilho.appendChild(copia);
+          });
+        }
+
+        salto = null;
+        carrossel.classList.add('ativo');
+        if (controles) controles.hidden = false;
+        ativo = true;
+        ultimo = performance.now();
+        quadro = requestAnimationFrame(rodar);
+      }
+
+      setas.forEach(function (seta) {
+        seta.addEventListener('click', function () {
+          if (ativo) mover(seta.dataset.dir === 'proximo' ? 1 : -1);
+        });
+      });
+
+      if (botao) {
+        botao.addEventListener('click', function () {
+          pausado = !pausado;
+          botao.setAttribute('aria-pressed', pausado);
+          botao.textContent = pausado ? 'Retomar animação' : 'Pausar animação';
+        });
+      }
+
+      var espera;
+      window.addEventListener('resize', function () {
+        clearTimeout(espera);
+        espera = setTimeout(function () {
+          // mantém a posição relativa ao redimensionar
+          var proporcao = largura ? ((pos % largura) + largura) % largura / largura : 0;
+          montar();
+          if (ativo) pos = proporcao * largura;
+        }, 200);
+      });
+      reduzir.addEventListener('change', montar);
+      montar();
     })();
 
     const botaoMenu = document.querySelector('.menu-toggle');
